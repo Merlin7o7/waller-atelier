@@ -1,0 +1,19 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+<section class="section collection-header">
+    <h1>{{ collection.name }}</h1>
+    <p>{{ collection.description }}</p>
+</section>
+
+<section class="section products-grid-section">
+    <div class="container">
+        <div class="products-grid">
+            {% for product in collection.products %}
+                {% include 'partials/product-card.twig' %}
+            {% endfor %}
+        </div>
+        {{ pagination }}
+    </div>
+</section>
+{% endblock %}

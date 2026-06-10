@@ -1,0 +1,88 @@
+{
+  "name": "Waller Atelier",
+  "version": "1.0.0",
+  "description": "A luxury editorial theme for premium wall art.",
+  "author": "Waller Design",
+  "salla_version": "2.0",
+  "colors": {
+    "primary": "#045b46",
+    "secondary": "#f86c2f",
+    "accent": "#f7dec9",
+    "background": "#faf8f5",
+    "text": "#111111"
+  },
+  "fonts": {
+    "primary": "Cairo",
+    "fallback": "sans-serif"
+  },
+  "settings": [
+    {
+      "type": "header",
+      "label": "Homepage"
+    },
+    {
+      "type": "image",
+      "id": "hero_image",
+      "label": "Hero Background",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Art That Speaks"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Saudi-inspired framed prints for the modern home"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bestsellers",
+      "label": "Show Best Sellers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop_by_room",
+      "label": "Show Shop by Room",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop_by_style",
+      "label": "Show Shop by Style",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_editorial",
+      "label": "Show Editorial Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_customer_homes",
+      "label": "Show Customer Homes Gallery",
+      "default": true
+    },
+    {
+      "type": "header",
+      "label": "Product Page"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_room_mockup",
+      "label": "Enable Room Mockup Gallery",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_framing_selector",
+      "label": "Enable Framing Options",
+      "default": true
+    }
+  ]
+}

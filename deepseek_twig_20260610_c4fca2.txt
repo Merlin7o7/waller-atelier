@@ -1,0 +1,17 @@
+<div class="mobile-menu" data-mobile-menu>
+    <div class="mobile-menu__header">
+        <button class="close-mobile" data-close-mobile>×</button>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/collections/all">كل الأعمال</a></li>
+            <li><a href="/collections/living-room">غرفة المعيشة</a></li>
+            <li><a href="/collections/bedroom">غرفة النوم</a></li>
+            <li><a href="/collections/office">المكتب</a></li>
+            <li><a href="/collections/majlis">المجلس</a></li>
+            <li><a href="/pages/about">قصتنا</a></li>
+            <li><a href="/pages/contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+</div>

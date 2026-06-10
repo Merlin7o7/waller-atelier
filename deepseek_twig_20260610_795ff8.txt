@@ -1,0 +1,12 @@
+<div class="product-card">
+    <a href="{{ product.url }}" class="product-card__image">
+        <img src="{{ product.thumbnail }}" alt="{{ product.name }}" loading="lazy">
+        <div class="product-card__add">
+            <span>إضافة للسلة</span>
+        </div>
+    </a>
+    <div class="product-card__info">
+        <h3><a href="{{ product.url }}">{{ product.name }}</a></h3>
+        <span class="price">{{ product.price | money }}</span>
+    </div>
+</div>

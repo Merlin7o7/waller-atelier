@@ -1,0 +1,24 @@
+<header class="header">
+    <div class="header__container">
+        <button class="mobile-menu-toggle" aria-label="القائمة" data-mobile-toggle>
+            <span></span><span></span>
+        </button>
+        <a href="/" class="header__logo">
+            <img src="{{ store.logo }}" alt="{{ store.name }}" height="30">
+        </a>
+        <nav class="header__nav">
+            <ul>
+                <li><a href="/collections/all">كل الأعمال</a></li>
+                <li><a href="/collections/living-room">غرفة المعيشة</a></li>
+                <li><a href="/collections/majlis">المجلس</a></li>
+                <li><a href="/pages/about">قصتنا</a></li>
+            </ul>
+        </nav>
+        <div class="header__actions">
+            <a href="/cart" class="cart-icon" aria-label="سلة التسوق">
+                <svg>...</svg>
+                <span class="cart-count">{{ cart.count }}</span>
+            </a>
+        </div>
+    </div>
+</header>

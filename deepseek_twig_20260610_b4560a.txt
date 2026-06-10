@@ -1,0 +1,94 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+<div class="product-page">
+    <div class="product-page__gallery">
+        <div class="main-image-container">
+            <img id="main-product-image" 
+                 src="{{ product.images[0] }}" 
+                 alt="{{ product.name }}" 
+                 class="main-image" 
+                 data-zoom>
+        </div>
+        <div class="thumbnail-strip">
+            {% for image in product.images %}
+                <img src="{{ image }}" 
+                     alt="{{ product.name }}" 
+                     class="thumbnail {% if loop.first %}active{% endif %}" 
+                     data-full="{{ image }}">
+            {% endfor %}
+            {% if settings.enable_room_mockup and product.meta.room_mockup %}
+                <img src="{{ product.meta.room_mockup }}" 
+                     alt="تجربة في الغرفة" 
+                     class="thumbnail room-mockup-thumb" 
+                     data-full="{{ product.meta.room_mockup }}">
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="product-page__details">
+        <h1 class="product-title">{{ product.name }}</h1>
+        <div class="product-price" id="product-price">{{ product.price | money }}</div>
+        <p class="product-description">{{ product.description | raw }}</p>
+
+        {# Variant Selectors (Framing, Size, Material) #}
+        <form action="/cart/add" method="post" id="product-form">
+            {% if settings.enable_framing_selector %}
+                <div class="variant-selector">
+                    <label>الإطار</label>
+                    <div class="variant-options" data-variant="frame">
+                        <button type="button" data-value="oak">بلوط</button>
+                        <button type="button" data-value="walnut">جوز</button>
+                        <button type="button" data-value="black">أسود</button>
+                        <button type="button" data-value="white">أبيض</button>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="variant-selector">
+                <label>المقاس</label>
+                <div class="variant-options" data-variant="size">
+                    <button type="button" data-value="30x40">30 × 40 سم</button>
+                    <button type="button" data-value="50x70">50 × 70 سم</button>
+                    <button type="button" data-value="70x100">70 × 100 سم</button>
+                </div>
+            </div>
+
+            <input type="hidden" name="variant_id" id="variant-id" value="{{ product.default_variant.id }}">
+
+            <div class="delivery-estimate">
+                <span>🚚 توصيل مجاني خلال ٣-٥ أيام عمل</span>
+            </div>
+
+            <button type="submit" class="btn btn--primary add-to-cart-btn">أضف إلى السلة</button>
+        </form>
+
+        <div class="trust-indicators">
+            <div class="trust-item">🇸🇦 صنع في السعودية</div>
+            <div class="trust-item">↩️ استرجاع سهل خلال 14 يوم</div>
+            <div class="trust-item">🎨 طباعة فنية أصلية</div>
+        </div>
+    </div>
+</div>
+
+{# Styling Recommendations / Complete the Look #}
+<section class="section upsell-section">
+    <div class="container">
+        <h2 class="section__title">أكمل الإطلالة</h2>
+        <div class="products-grid products-grid--scroll">
+            {% for related in product.related_products limit:4 %}
+                {% include 'partials/product-card.twig' with {product: related} %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# Recently Viewed #}
+<section class="section recently-viewed">
+    <div class="container">
+        <h2 class="section__title">شاهدتها مؤخراً</h2>
+        <div class="products-grid products-grid--scroll" id="recently-viewed"></div>
+    </div>
+</section>
+
+{% endblock %}

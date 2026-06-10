@@ -1,0 +1,7 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<div class="container">
+  <h1>سلة التسوق</h1>
+  {% include 'cart-details' %}  {# Salla’s built-in cart partial #}
+</div>
+{% endblock %}

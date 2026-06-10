@@ -1,0 +1,192 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+{# Hero #}
+<section class="hero">
+    <div class="hero__media">
+        <img src="{{ settings.hero_image | default('placeholder/hero.jpg' | asset) }}" 
+             alt="{{ store.name }}" 
+             loading="eager" 
+             class="hero__image">
+    </div>
+    <div class="hero__content">
+        <h1 class="hero__title">{{ settings.hero_title }}</h1>
+        <p class="hero__subtitle">{{ settings.hero_subtitle }}</p>
+        <a href="/collections/bestsellers" class="btn btn--ghost">تسوق الأكثر مبيعاً</a>
+    </div>
+</section>
+
+{# Best Sellers #}
+{% if settings.show_bestsellers %}
+<section class="section products-grid-section">
+    <div class="container">
+        <h2 class="section__title">الأكثر مبيعاً</h2>
+        <div class="products-grid">
+            {% for product in best_sellers limit:8 %}
+                {% include 'partials/product-card.twig' with {product: product} %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{# Shop by Room #}
+{% if settings.show_shop_by_room %}
+<section class="section shop-by-room">
+    <div class="container">
+        <h2 class="section__title">تسوق حسب الغرفة</h2>
+        <div class="room-grid">
+            <a href="/collections/living-room" class="room-card">
+                <img src="{{ 'assets/images/rooms/living.jpg' | asset }}" alt="غرفة المعيشة" loading="lazy">
+                <span class="room-card__label">غرفة المعيشة</span>
+            </a>
+            <a href="/collections/bedroom" class="room-card">
+                <img src="{{ 'assets/images/rooms/bedroom.jpg' | asset }}" alt="غرفة النوم" loading="lazy">
+                <span class="room-card__label">غرفة النوم</span>
+            </a>
+            <a href="/collections/office" class="room-card">
+                <img src="{{ 'assets/images/rooms/office.jpg' | asset }}" alt="المكتب" loading="lazy">
+                <span class="room-card__label">المكتب</span>
+            </a>
+            <a href="/collections/majlis" class="room-card">
+                <img src="{{ 'assets/images/rooms/majlis.jpg' | asset }}" alt="المجلس" loading="lazy">
+                <span class="room-card__label">المجلس</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{# Shop by Style #}
+{% if settings.show_shop_by_style %}
+<section class="section shop-by-style">
+    <div class="container">
+        <h2 class="section__title">تسوق حسب الأسلوب</h2>
+        <div class="style-grid">
+            <a href="/collections/modern" class="style-card">
+                <img src="{{ 'assets/images/styles/modern.jpg' | asset }}" alt="مودرن" loading="lazy">
+                <span>مودرن</span>
+            </a>
+            <a href="/collections/arabic-typography" class="style-card">
+                <img src="{{ 'assets/images/styles/arabic-typo.jpg' | asset }}" alt="خط عربي" loading="lazy">
+                <span>خط عربي</span>
+            </a>
+            <a href="/collections/minimal" class="style-card">
+                <img src="{{ 'assets/images/styles/minimal.jpg' | asset }}" alt="مينيمال" loading="lazy">
+                <span>مينيمال</span>
+            </a>
+            <a href="/collections/contemporary" class="style-card">
+                <img src="{{ 'assets/images/styles/contemporary.jpg' | asset }}" alt="كونتيمبوراري" loading="lazy">
+                <span>كونتيمبوراري</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{# Editorial Storytelling #}
+{% if settings.show_editorial %}
+<section class="section editorial">
+    <div class="editorial__block editorial__block--image-left">
+        <div class="editorial__image">
+            <img src="{{ 'assets/images/editorial/craftsmanship.jpg' | asset }}" alt="الحرفية السعودية" loading="lazy">
+        </div>
+        <div class="editorial__text">
+            <h3>إرث من الحرفية</h3>
+            <p>كل قطعة من والر هي احتفاء بالتراث الفني السعودي، مطبوعة على ورق قطني فاخر ومؤطرة يدوياً.</p>
+        </div>
+    </div>
+    <div class="editorial__block editorial__block--image-right">
+        <div class="editorial__text">
+            <h3>جودة المتحف</h3>
+            <p>نستخدم تقنيات طباعة جيكلية وأحباراً صبغية لضمان بقاء الألوان نقية لأكثر من 100 عام.</p>
+        </div>
+        <div class="editorial__image">
+            <img src="{{ 'assets/images/editorial/quality.jpg' | asset }}" alt="جودة الطباعة" loading="lazy">
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{# Before/After Room Inspiration #}
+<section class="section before-after">
+    <div class="container">
+        <h2 class="section__title">تحويل الغرفة</h2>
+        <div class="before-after__slider" data-before-after>
+            <div class="before-after__image" data-type="before">
+                <img src="{{ 'assets/images/rooms/before.jpg' | asset }}" alt="قبل" loading="lazy">
+                <span class="label">قبل</span>
+            </div>
+            <div class="before-after__image" data-type="after">
+                <img src="{{ 'assets/images/rooms/after.jpg' | asset }}" alt="بعد" loading="lazy">
+                <span class="label">بعد</span>
+            </div>
+            <div class="before-after__handle"></div>
+        </div>
+    </div>
+</section>
+
+{# Customer Homes Gallery #}
+{% if settings.show_customer_homes %}
+<section class="section customer-homes">
+    <div class="container">
+        <h2 class="section__title">منازل عملائنا</h2>
+        <div class="masonry-gallery">
+            <div class="masonry-item"><img src="{{ 'assets/images/ugc/ugc1.jpg' | asset }}" alt="منزل أحد العملاء" loading="lazy"></div>
+            <div class="masonry-item"><img src="{{ 'assets/images/ugc/ugc2.jpg' | asset }}" alt="" loading="lazy"></div>
+            <div class="masonry-item"><img src="{{ 'assets/images/ugc/ugc3.jpg' | asset }}" alt="" loading="lazy"></div>
+            <div class="masonry-item"><img src="{{ 'assets/images/ugc/ugc4.jpg' | asset }}" alt="" loading="lazy"></div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{# Social Proof & Reviews #}
+<section class="section reviews">
+    <div class="container">
+        <h2 class="section__title">آراء عشاق الفن</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"أجمل لوحة خط عربي اشتريتها، الجودة خيالية والتغليف فاخر."</p>
+                <span class="author">– نورة، الرياض</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"غيرت شكل المجلس بالكامل، كل ضيف يسأل عنها."</p>
+                <span class="author">– عبدالعزيز، جدة</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"التوصيل سريع والخدمة ممتازة، راح أطلب باقي الغرف."</p>
+                <span class="author">– سارة، الدمام</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# FAQ #}
+<section class="section faq">
+    <div class="container">
+        <h2 class="section__title">الأسئلة الشائعة</h2>
+        <div class="faq-list">
+            <details>
+                <summary>ما هي خامات الطباعة؟</summary>
+                <p>ورق قطني 300 غرام، أحبار صبغية مقاومة للأشعة فوق البنفسجية.</p>
+            </details>
+            <details>
+                <summary>هل الإطار مشمول؟</summary>
+                <p>نعم، جميع القطع تأتي مؤطرة بإطار خشب طبيعي مع زجاج متحفي.</p>
+            </details>
+            <details>
+                <summary>كم مدة التوصيل؟</summary>
+                <p>3-5 أيام عمل داخل المملكة، شحن مجاني للطلبات فوق 500 ريال.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+{# Newsletter #}
+{% include 'partials/newsletter.twig' %}
+
+{% endblock %}

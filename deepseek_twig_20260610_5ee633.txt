@@ -1,0 +1,7 @@
+<form class="newsletter-form" action="/newsletter/subscribe" method="post">
+    <label for="newsletter-email">انضم إلى قائمتنا البريدية</label>
+    <div class="newsletter-input-group">
+        <input type="email" id="newsletter-email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit" class="btn btn--primary">اشتراك</button>
+    </div>
+</form>
